@@ -1,0 +1,92 @@
+====================================================================
+  SIMPLE STEP-BY-STEP INSTRUCTIONS
+====================================================================
+
+CURRENT STATUS: MySQL is NOT installed on your computer
+
+====================================================================
+WHAT YOU NEED TO DO:
+====================================================================
+
+STEP 1: INSTALL MYSQL
+---------------------
+
+You have 2 options:
+
+OPTION A: Install MySQL Server
+   → Go to: https://dev.mysql.com/downloads/mysql/
+   → Download "MySQL Installer for Windows"
+   → Run the installer
+   → During installation, set a root password (remember it!)
+   → Finish installation
+
+OPTION B: Install XAMPP (EASIER)
+   → Go to: https://www.apachefriends.org/
+   → Download XAMPP for Windows
+   → Run installer
+   → Start MySQL from XAMPP Control Panel
+   → Default password is usually empty or "root"
+
+After installation, write down your MySQL password!
+
+====================================================================
+STEP 2: UPDATE THE .env FILE
+---------------------
+
+Open the .env file (it's already open in Notepad if you see it)
+
+Find this line (line 5):
+   DB_PASSWORD=
+
+Change it to:
+   DB_PASSWORD=YOUR_MYSQL_PASSWORD
+
+For example:
+   DB_PASSWORD=root123        (if your password is "root123")
+   DB_PASSWORD=               (if no password - leave empty)
+
+After typing your password, save (Ctrl+S) and close.
+
+====================================================================
+STEP 3: INITIALIZE DATABASE
+---------------------
+
+Open PowerShell in the project folder, then run:
+
+   hospital_env\Scripts\activate
+   python init_db.py
+
+When asked, type 'y' and press Enter
+
+====================================================================
+STEP 4: START THE SERVER
+---------------------
+
+Run this command:
+
+   python app.py
+
+You should see: "Running on http://127.0.0.1:5000"
+
+====================================================================
+STEP 5: OPEN IN BROWSER
+---------------------
+
+Go to: http://localhost:5000
+
+You should see the beautiful dashboard!
+
+====================================================================
+QUICK REFERENCE:
+====================================================================
+
+If using MySQL:
+   Password is what you set during installation
+
+If using XAMPP:
+   Password is usually: (empty) or "root"
+
+To find out: Try opening MySQL from XAMPP Control Panel
+
+====================================================================
+

@@ -1,0 +1,17 @@
+# Copy this file to .env and update the values
+# Database Configuration
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password_here
+DB_NAME=hospital_resources
+DB_PORT=3306
+
+# Flask Configuration
+FLASK_APP=app.py
+FLASK_ENV=development
+SECRET_KEY=your_secret_key_here_change_in_production
+
+# Server Configuration
+SERVER_HOST=127.0.0.1
+SERVER_PORT=5000
+

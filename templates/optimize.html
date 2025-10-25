@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block title %}Optimize Resources - Hospital Resource Optimization{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="section-title">Resource Optimization</h1>
+    
+    <!-- Optimization Type Selection -->
+    <div class="optimization-tabs">
+        <button class="tab-btn active" onclick="switchTab('beds')">Bed Allocation</button>
+        <button class="tab-btn" onclick="switchTab('or')">Operating Rooms</button>
+        <button class="tab-btn" onclick="switchTab('staff')">Staff Scheduling</button>
+    </div>
+
+    <!-- Bed Allocation Tab -->
+    <div id="bedsTab" class="tab-content active">
+        <div class="form-container">
+            <h2>Optimize Bed Allocation</h2>
+            <p class="text-secondary">AI will analyze patient needs and available beds to find the optimal allocation.</p>
+            
+            <div id="bedOptimizeResult" style="display: none;"></div>
+            
+            <button class="btn btn-primary" onclick="optimizeBeds()" style="width: 100%; margin-top: 1rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline; margin-right: 8px;">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Optimize Bed Allocation
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div id="bedResults" class="optimization-results" style="display: none;">
+            <h3>Optimization Results</h3>
+            <div id="bedAllocations"></div>
+        </div>
+    </div>
+
+    <!-- Operating Room Tab -->
+    <div id="orTab" class="tab-content" style="display: none;">
+        <div class="form-container">
+            <h2>Optimize Operating Room Scheduling</h2>
+            <p class="text-secondary">Schedule surgeries efficiently across available operating rooms.</p>
+            
+            <button class="btn btn-primary" onclick="optimizeORs()" style="width: 100%; margin-top: 1rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline; margin-right: 8px;">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Optimize OR Schedule
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div id="orResults" class="optimization-results" style="display: none;">
+            <h3>OR Scheduling Results</h3>
+            <div id="orAllocations"></div>
+        </div>
+    </div>
+
+    <!-- Staff Scheduling Tab -->
+    <div id="staffTab" class="tab-content" style="display: none;">
+        <div class="form-container">
+            <h2>Optimize Staff Scheduling</h2>
+            <p class="text-secondary">Assign staff members efficiently based on skills and availability.</p>
+            
+            <div class="form-group">
+                <label class="form-label">Shift Type</label>
+                <select class="form-select" id="shiftType">
+                    <option value="day">Day Shift</option>
+                    <option value="night">Night Shift</option>
+                    <option value="evening">Evening Shift</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="optimizeStaff()" style="width: 100%; margin-top: 1rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline; margin-right: 8px;">
+                    <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Optimize Staff Schedule
+            </button>
+        </div>
+
+        <!-- Results -->
+        <div id="staffResults" class="optimization-results" style="display: none;">
+            <h3>Staff Assignment Results</h3>
+            <div id="staffAllocations"></div>
+        </div>
+    </div>
+</div>
+
+<style>
+.optimization-tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tab-btn {
+    padding: 1rem 2rem;
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: all 0.3s;
+}
+
+.tab-btn:hover {
+    color: var(--primary-color);
+}
+
+.tab-btn.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.allocation-item {
+    background: var(--bg-color);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.allocation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.allocation-title {
+    font-weight: 600;
+    font-size: 1.125rem;
+}
+
+.allocation-details {
+    color: var(--text-secondary);
+}
+</style>
+
+<script>
+function switchTab(tabName) {
+    // Hide all tabs
+    document.querySelectorAll('.tab-content').forEach(tab => {
+        tab.classList.remove('active');
+        tab.style.display = 'none';
+    });
+    
+    // Remove active class from buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    
+    // Show selected tab
+    document.getElementById(tabName + 'Tab').classList.add('active');
+    document.getElementById(tabName + 'Tab').style.display = 'block';
+    
+    // Activate button
+    event.target.classList.add('active');
+}
+
+async function optimizeBeds() {
+    const resultDiv = document.getElementById('bedOptimizeResult');
+    resultDiv.style.display = 'block';
+    resultDiv.innerHTML = '<div class="loading">Optimizing...</div>';
+    
+    try {
+        // Get data
+        const [patientsRes, bedsRes] = await Promise.all([
+            fetch('/api/patients'),
+            fetch('/api/beds')
+        ]);
+        
+        const patientsData = await patientsRes.json();
+        const bedsData = await bedsRes.json();
+        
+        if (!patientsData.success || !bedsData.success) {
+            throw new Error('Failed to fetch data');
+        }
+        
+        // Prepare data for optimization
+        const patients = patientsData.patients.filter(p => p.status === 'pending');
+        
+        const beds = bedsData.beds.map(bed => ({
+            bed_id: bed.bed_id,
+            department: bed.department,
+            bed_number: bed.bed_number,
+            is_available: bed.is_available
+        }));
+        
+        // Optimize
+        const optimizeRes = await fetch('/api/optimize/beds', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({ patients, beds })
+        });
+        
+        const result = await optimizeRes.json();
+        
+        if (result.success) {
+            displayBedResults(result);
+        } else {
+            resultDiv.innerHTML = `<div class="error-message">${result.error || 'Optimization failed'}</div>`;
+        }
+    } catch (error) {
+        resultDiv.innerHTML = `<div class="error-message">Error: ${error.message}</div>`;
+    }
+}
+
+function displayBedResults(result) {
+    const resultDiv = document.getElementById('bedOptimizeResult');
+    const resultsDiv = document.getElementById('bedResults');
+    const allocationsDiv = document.getElementById('bedAllocations');
+    
+    // Show success message
+    resultDiv.innerHTML = `
+        <div class="success-message">
+            <strong>✓ Optimization Complete!</strong><br>
+            ${result.message}<br>
+            Utilization Rate: ${result.utilization_rate}%
+        </div>
+    `;
+    
+    // Display allocations
+    if (result.allocations && result.allocations.length > 0) {
+        resultsDiv.style.display = 'block';
+        allocationsDiv.innerHTML = result.allocations.map(allocation => `
+            <div class="allocation-item">
+                <div class="allocation-header">
+                    <span class="allocation-title">${allocation.patient_name}</span>
+                    <span class="badge priority-${allocation.priority}">Priority ${allocation.priority}</span>
+                </div>
+                <div class="allocation-details">
+                    <strong>Bed:</strong> ${allocation.bed_number} (${allocation.department})<br>
+                    <strong>Bed ID:</strong> ${allocation.bed_id}
+                </div>
+            </div>
+        `).join('');
+    } else {
+        resultsDiv.style.display = 'none';
+    }
+}
+
+async function optimizeORs() {
+    alert('OR optimization feature - Fetching data...');
+    // Similar implementation
+}
+
+async function optimizeStaff() {
+    alert('Staff optimization feature - Fetching data...');
+    // Similar implementation
+}
+</script>
+{% endblock %}
+

@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Hospital Resource Optimization{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1 class="hero-title">AI-Powered Hospital Resource Optimization</h1>
+            <p class="hero-subtitle">Efficiently allocate beds, operating rooms, and staff with intelligent algorithms</p>
+            <div class="hero-buttons">
+                <a href="/optimize" class="btn btn-primary">Optimize Now</a>
+                <a href="/analytics" class="btn btn-secondary">View Analytics</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 14C8.13401 14 5 17.134 5 21H19C19 17.134 15.866 14 12 14Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="totalPatients">0</h3>
+                    <p class="stat-label">Total Patients</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V19C21 20.1046 20.1046 21 19 21Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7 8H17M7 12H17M7 16H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="totalBeds">0</h3>
+                    <p class="stat-label">Available Beds</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="utilizationRate">0%</h3>
+                    <p class="stat-label">Utilization Rate</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 5H7C5.89543 5 5 5.89543 5 7V19C5 20.1046 5.89543 21 7 21H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M15 3H17C18.1046 3 19 3.89543 19 5V17C19 18.1046 18.1046 19 17 19H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 5C9 6.65685 10.3431 8 12 8C13.6569 8 15 6.65685 15 5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 12H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M12 9V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number" id="pendingPatients">0</h3>
+                    <p class="stat-label">Pending Patients</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Actions -->
+    <section class="actions-section">
+        <h2 class="section-title">Quick Actions</h2>
+        <div class="actions-grid">
+            <div class="action-card" onclick="location.href='/optimize'">
+                <div class="action-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Optimize Resources</h3>
+                <p>Use AI to optimize bed allocation and OR scheduling</p>
+            </div>
+
+            <div class="action-card" onclick="location.href='/analytics'">
+                <div class="action-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 3V21H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M7 16L12 11L16 15L21 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>View Analytics</h3>
+                <p>Explore resource utilization and trends</p>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 8V16M8 12H16M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3>Add Patient</h3>
+                <p>Register a new patient in the system</p>
+            </div>
+
+            <div class="action-card">
+                <div class="action-icon">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 21L16.65 16.65M19 11C19 15.4183 15.4183 19 11 19C6.58172 19 3 15.4183 3 11C3 6.58172 6.58172 3 11 3C15.4183 3 19 6.58172 19 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Search & Filter</h3>
+                <p>Quickly find patients and resources</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Patients -->
+    <section class="recent-section">
+        <h2 class="section-title">Recent Patients</h2>
+        <div class="table-container">
+            <table class="data-table" id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Department</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsTableBody">
+                    <tr>
+                        <td colspan="6" class="loading">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+<script>
+    // Load dashboard data
+    document.addEventListener('DOMContentLoaded', function() {
+        loadDashboardData();
+    });
+
+    function loadDashboardData() {
+        // Load stats
+        fetch('/api/stats')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('totalPatients').textContent = data.stats.total_patients;
+                    document.getElementById('totalBeds').textContent = data.stats.available_beds;
+                    document.getElementById('utilizationRate').textContent = 
+                        ((data.stats.allocated / data.stats.total_capacity) * 100).toFixed(1) + '%';
+                    document.getElementById('pendingPatients').textContent = data.stats.pending_patients;
+                }
+            });
+
+        // Load patients
+        fetch('/api/patients')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success && data.patients.length > 0) {
+                    const tbody = document.getElementById('patientsTableBody');
+                    tbody.innerHTML = '';
+                    
+                    data.patients.slice(0, 10).forEach(patient => {
+                        const row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${patient.patient_id}</td>
+                            <td>${patient.name}</td>
+                            <td>${patient.age}</td>
+                            <td>${patient.department}</td>
+                            <td><span class="badge priority-${patient.priority}">${patient.priority}</span></td>
+                            <td><span class="badge status-${patient.status}">${patient.status}</span></td>
+                        `;
+                        tbody.appendChild(row);
+                    });
+                }
+            });
+    }
+</script>
+{% endblock %}
+

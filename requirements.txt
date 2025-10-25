@@ -1,0 +1,15 @@
+flask==3.1.2
+flask-cors==6.0.1
+mysql-connector-python==9.5.0
+python-dotenv==1.1.1
+numpy==2.3.4
+pandas==2.3.3
+scikit-learn==1.6.1
+pulp==3.3.0
+ortools==9.14.6206
+matplotlib==3.10.7
+seaborn==0.13.2
+plotly==6.3.1
+dash==3.2.0
+werkzeug==3.1.3
+
